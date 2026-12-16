@@ -95,7 +95,7 @@ if (footerCopyright) {
 // Replace this with your own demo WhatsApp number.
 // Include country code. Do not include + or spaces.
 
-const DEMO_WHATSAPP_NUMBER = "91[REDACTED]";
+const DEMO_WHATSAPP_NUMBER = "919876543210";
 
 const reservationForm = document.getElementById("reservationForm");
 
@@ -195,7 +195,11 @@ if (reservationForm) {
 
         // Open WhatsApp
 
-        window.open(
+        if (!/^\d{10,15}$/.test(DEMO_WHATSAPP_NUMBER)) {
+    alert("WhatsApp booking is currently in demo mode.");
+    return;
+}
+window.open(
             whatsappURL,
             "_blank",
             "noopener,noreferrer"
